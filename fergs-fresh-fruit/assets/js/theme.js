@@ -30,13 +30,15 @@
 
 	// Hero photo cross-fade (photo1 → photo2 → photo3), paused for reduced motion.
 	var heroImgs = document.querySelectorAll( '.hero-bg img' );
-	if ( heroImgs.length > 1 && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
-		var heroIndex = 0;
+	if ( heroImgs.length ) {
 		heroImgs[ 0 ].classList.add( 'on' );
-		window.setInterval( function () {
-			heroImgs[ heroIndex ].classList.remove( 'on' );
-			heroIndex = ( heroIndex + 1 ) % heroImgs.length;
-			heroImgs[ heroIndex ].classList.add( 'on' );
-		}, 6000 );
+		if ( heroImgs.length > 1 && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+			var heroIndex = 0;
+			window.setInterval( function () {
+				heroImgs[ heroIndex ].classList.remove( 'on' );
+				heroIndex = ( heroIndex + 1 ) % heroImgs.length;
+				heroImgs[ heroIndex ].classList.add( 'on' );
+			}, 6000 );
+		}
 	}
 }() );

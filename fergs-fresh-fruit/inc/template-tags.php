@@ -20,9 +20,9 @@ function fergs_defaults() {
 		'whatsapp'      => '233544280950',
 		'email'         => 'hello@fergsfreshfruit.com',
 		'announcement'  => 'Delivering to all 16 regions of Ghana · Order by Thursday evening for the weekend',
-		'hero_eyebrow'  => 'Ghana · Picked to order · All 16 regions',
-		'hero_title'    => 'Coconut.<br>Mango.<br><i class="o">Orange.</i>',
-		'hero_lead'     => 'Three fruits, grown here, picked when they are actually ready and brought to your door the same week. No cold stores, no long shelves.',
+		'hero_eyebrow'  => 'Grown in Greater Accra · Delivered across Ghana',
+		'hero_title'    => 'Ghana-grown.<br>Picked for <i class="o">you.</i>',
+		'hero_lead'     => 'Coconuts, mangoes and oranges grown around Greater Accra, picked ripe and delivered to your door. Find fresh fruit and small-batch drinks with delivery across Ghana.',
 		'footer_blurb'  => 'Coconut, mango and orange grown in Greater Accra, delivered across Ghana.',
 	);
 }
@@ -118,7 +118,7 @@ function fergs_site_logo() {
 	}
 	?>
 	<a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
-		<svg width="34" height="42" viewBox="0 0 38 46" aria-hidden="true"><circle cx="19" cy="27" r="18" fill="#ff8c00"/><path d="M18 10Q18 1 29 0Q29 9 18 10" fill="#3a4d39"/></svg>
+		<svg width="34" height="42" viewBox="0 0 38 46" aria-hidden="true"><circle cx="19" cy="27" r="18" fill="#ef8b2e"/><path d="M18 10Q18 1 29 0Q29 9 18 10" fill="#315b3b"/></svg>
 		<span><b>FERG’S</b><small>FRESH FRUIT</small></span>
 	</a>
 	<?php

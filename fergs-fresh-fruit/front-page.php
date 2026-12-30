@@ -12,7 +12,7 @@ $shop_url = fergs_shop_url();
 
 <section class="hero" id="top">
 	<div class="hero-bg" aria-hidden="true">
-		<img src="<?php echo esc_url( FERGS_URI . '/assets/images/photo1.jpg' ); ?>" alt="">
+		<img class="on" src="<?php echo esc_url( FERGS_URI . '/assets/images/photo1.jpg' ); ?>" alt="">
 		<img src="<?php echo esc_url( FERGS_URI . '/assets/images/photo2.jpg' ); ?>" alt="">
 		<img src="<?php echo esc_url( FERGS_URI . '/assets/images/photo3.jpg' ); ?>" alt="">
 	</div>

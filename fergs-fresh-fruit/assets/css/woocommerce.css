@@ -180,3 +180,34 @@ body.logged-in.woocommerce-account .woocommerce{display:grid;grid-template-colum
 
 /* Empty states */
 .woocommerce .cart-empty,.woocommerce .woocommerce-info.cart-empty{font-size:1.05rem}
+
+/* Bright harvest product cards */
+.woocommerce ul.products{gap:24px}
+.woocommerce ul.products li.product{
+  border:1px solid var(--line);border-top:4px solid var(--green);border-radius:8px 18px 18px 18px;
+  background:var(--surface);padding:12px;box-shadow:0 12px 30px rgb(45 65 40 / .07);
+  transition:transform .2s ease,box-shadow .2s ease
+}
+.woocommerce ul.products li.product:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgb(45 65 40 / .12)}
+.woocommerce ul.products li.product:nth-child(3n+2){border-top-color:var(--mango)}
+.woocommerce ul.products li.product:nth-child(3n){border-top-color:var(--orange)}
+.woocommerce ul.products li.product a img{aspect-ratio:1/1;border-radius:11px;margin-bottom:16px}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:1.8rem;font-weight:400}
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit{border-radius:999px;font-weight:600}
+.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{color:#fffaf0!important}
+.woocommerce div.product .woocommerce-product-gallery img{border-radius:14px}
+.woocommerce table.shop_table,.woocommerce-checkout #payment,.woocommerce form.login,.woocommerce form.register{border-radius:12px}
+.woocommerce .wc-proceed-to-checkout a.checkout-button{border-radius:999px}
+@media (max-width:640px){
+  .woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .woocommerce ul.products li.product{padding:8px;border-radius:6px 14px 14px}
+  .woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:1.35rem}
+  .woocommerce ul.products li.product .button{font-size:.82rem;padding:9px 12px}
+  .woocommerce table.shop_table th,.woocommerce table.shop_table td{padding:9px 8px}
+}
+@media (max-width:360px){
+  .woocommerce ul.products{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .woocommerce ul.products li.product{transition:none}
+}
