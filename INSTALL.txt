@@ -1,0 +1,49 @@
+Ferg's Fresh Fruit — WooCommerce theme + payment gateways
+=========================================================
+
+WHAT IS IN THIS PACKAGE
+  1. fergs-fresh-fruit.zip  — the WordPress theme (parent theme, no page builder needed)
+  2. fergs-payments.zip     — companion plugin with four payment gateways:
+        MTN MoMo (direct MTN MoMo Collections API)
+        Telecel Cash (Paystack mobile money, provider "vod")
+        AirtelTigo Money (Paystack mobile money, provider "atl")
+        Debit / credit card (Stripe Checkout)
+  3. fergs-woocommerce-preview.html — a static click-through preview of the theme
+     (Home / Shop / Product / Cart / Checkout). No payment is taken there.
+
+INSTALL
+  1. WordPress admin → Appearance → Themes → Add New → Upload Theme →
+     fergs-fresh-fruit.zip → Install → Activate.
+  2. Plugins → Add New → Install WooCommerce (if not already installed) → Activate.
+  3. Plugins → Add New → Upload Plugin → fergs-payments.zip → Activate.
+  4. Appearance → Ferg's Demo Import → "Import demo content".
+     Creates 5 products (photos, SKUs, categories), the pages Home / Shop / Cart /
+     Checkout / My account / Delivery & Coverage / Questions / About / Contact,
+     both menus, Ghana store settings (currency GHS, country GH), a "Ghana" shipping
+     zone, 3 product reviews and 2 sample orders. Safe to run again.
+  5. WooCommerce → Ferg's Payments → paste your credentials.
+  6. WooCommerce → Settings → Payments → enable the methods you want.
+     The customer's billing phone is the mobile money number (e.g. 055 123 4567).
+
+WEBHOOKS (so orders confirm even if the customer closes the page)
+  Paystack : copy the "Webhook URL" shown on the Ferg's Payments screen into
+             Paystack → Settings → API Keys & Webhooks.
+  Stripe   : add the Stripe webhook URL for event checkout.session.completed,
+             then paste its signing secret (whsec_…) on the Ferg's Payments screen.
+  MTN MoMo : the callback URL shown on the same screen is optional; the plugin
+             always re-checks the payment with MTN, so a callback is never trusted alone.
+
+WHY FUTURE WOOCOMMERCE UPDATES WILL NOT BREAK IT
+  * The theme declares WooCommerce support (add_theme_support( 'woocommerce' )).
+  * It does NOT copy any WooCommerce template file. It styles WooCommerce's own
+    markup from assets/css/woocommerce.css and adjusts layout through documented
+    hooks (inc/woocommerce.php). The only WooCommerce file in the theme is the
+    generic woocommerce.php wrapper, which calls woocommerce_content().
+  * The gateways live in a separate plugin using WC_Payment_Gateway, declare HPOS
+    compatibility, and support both the classic and block checkout. You can change
+    theme without losing payments, and update WooCommerce freely.
+
+CUSTOMISING
+  Appearance → Customize → "Ferg's details": phone, WhatsApp number, email,
+  announcement bar, hero eyebrow / headline / paragraph, footer blurb.
+  Everything else (products, prices, pages, menus, shipping) is standard WooCommerce.
