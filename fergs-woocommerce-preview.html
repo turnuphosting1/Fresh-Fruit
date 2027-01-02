@@ -44,7 +44,7 @@ li{color:inherit}
 .btn-small{padding:8px 16px;margin:0;font-size:.86rem}
 
 /* Announcement bar + header */
-.announce{background:var(--green);color:#fcfaf4;text-align:center;font:500 .78rem Inter,sans-serif;letter-spacing:.02em;padding:8px 16px}
+.announce{background:#eaf3e7;color:var(--green);text-align:center;font:500 .78rem Inter,sans-serif;letter-spacing:.02em;padding:8px 16px;border-bottom:1px solid #dbe7d5}
 .site-header{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line);transition:box-shadow .2s ease}
 .site-header.scrolled{box-shadow:0 8px 26px rgb(0 0 0 / .08)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
@@ -146,11 +146,11 @@ li{color:inherit}
 .faq-section details p{max-width:72ch}
 
 /* Closing call to action */
-.cta-section{background:var(--green);color:#fcfaf4;border-bottom:0}
-.cta-section h2{color:#fcfaf4;margin-bottom:0}
-.cta-section .caps{color:#cdd8c8}
+.cta-section{background:#edf4e8;color:var(--ink);border-bottom:0}
+.cta-section h2{color:var(--green);margin-bottom:0}
+.cta-section .caps{color:#496b4d}
 .cta-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
-.cta-section .btn-line{border-color:#fcfaf4;color:#fcfaf4}
+.cta-section .btn-line{border-color:var(--green);color:var(--green)}
 
 /* Page / post content */
 .wrap.page-wrap{max-width:960px;padding-top:44px;padding-bottom:72px}
@@ -193,6 +193,96 @@ li{color:inherit}
 .alignfull{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);max-width:100vw}
 .screen-reader-text:focus{clip:auto;width:auto;height:auto;padding:10px 16px}
 
+/* Bright harvest visual refresh */
+h1,h2,h3,h4,.logo b{font-weight:400;letter-spacing:-.025em}
+h1 i,h2 i{color:var(--green);font-weight:300}
+.announce{background:#eaf3e7;color:var(--green);padding:10px 16px;border-bottom:1px solid #dbe7d5}
+.site-header{background:rgba(255,250,240,.96);backdrop-filter:blur(14px)}
+.logo svg{filter:drop-shadow(0 3px 5px rgb(49 91 59 / .14))}
+.logo b{font-size:1.38rem;letter-spacing:.04em}
+.logo small{letter-spacing:.24em}
+.main-nav a{font-weight:600}
+.main-nav a:hover,.main-nav .current-menu-item>a{border-color:var(--orange);color:var(--green)}
+.btn{border-radius:999px;padding:13px 24px;font-weight:600}
+.btn.fill{box-shadow:0 8px 18px rgb(239 139 46 / .22)}
+.btn-line{border-color:var(--green);color:var(--green)}
+.hero{min-height:610px;display:flex;align-items:center;padding:74px 0;background:radial-gradient(circle at 5% 15%,#fff0d0 0,transparent 29%),var(--bg)}
+.hero::after{background:linear-gradient(90deg,transparent 46%,rgba(255,250,240,.10) 100%)}
+.hero-bg{left:55%;right:max(24px,calc((100vw - 1120px)/2 + 24px));top:42px;bottom:42px;overflow:hidden;border-radius:48% 48% 18px 18px;background:var(--fruit);box-shadow:0 28px 60px rgb(42 65 39 / .16)}
+.hero-bg img{opacity:0;filter:saturate(1.12) contrast(1.02)}
+.hero-bg img.on{opacity:1}
+.hero-bg img.on{transform:scale(1.08)}
+.hero-inner{width:100%}
+.hero-inner>*:not(.hero-trust){max-width:52%}
+.hero .mono{color:var(--green)}
+.hero h1{max-width:10ch;margin:22px 0;font-size:clamp(3.4rem,7.4vw,6.25rem);line-height:.92;letter-spacing:-.055em}
+.hero h1 i{color:#b85d10}
+.hero .lead{max-width:48ch;font-size:1.06rem}
+.hero-trust{gap:9px;margin-top:30px}
+.hero-trust li{border-color:#d9e3d2;background:rgba(255,254,249,.92);font-size:.7rem}
+.section{padding:82px 0}
+.products-section{background:linear-gradient(180deg,#f1f6e9 0%,#edf4e8 100%)}
+.products-section h2,.gallery-section h2,.how-section h2,.delivery-section h2,.keep-section h2,.reviews-section h2,.faq-section h2{font-size:clamp(2.25rem,5vw,3.45rem)}
+.grid{gap:28px}
+.how-section .grid>div{min-height:190px;padding:20px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px 16px 16px 16px;box-shadow:0 12px 28px rgb(54 66 42 / .05)}
+.how-section .grid>div:nth-child(2){border-color:var(--orange)}
+.how-section .grid>div:nth-child(3){border-color:var(--berry)}
+.how-section .grid>div:nth-child(4){border-color:var(--mango)}
+.how-section .grid>div h3{margin-top:12px}
+.delivery-section{background:linear-gradient(135deg,#f5f6e7,#edf4e8)}
+.regions li{border-radius:10px;padding:13px 15px;box-shadow:0 5px 14px rgb(48 69 41 / .04)}
+.tip,.rev{padding:20px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:6px 16px 16px 16px;box-shadow:0 12px 28px rgb(54 66 42 / .05)}
+.tip:nth-child(2){border-color:var(--mango)}
+.tip:nth-child(3){border-color:var(--orange)}
+.tip:nth-child(4){border-color:var(--berry)}
+.rev:nth-child(2){border-color:var(--berry)}
+.rev:nth-child(3){border-color:var(--green)}
+.faq-section{background:#fff5e8}
+.faq-section details{padding:20px 0}
+.cta-section{background:linear-gradient(120deg,#edf4e8,#fff5df)}
+.cta-section h2{color:var(--green)}
+.cta-section .caps{color:#496b4d}
+.cta-section .btn-line{border-color:var(--green);color:var(--green)}
+.site-footer{background:linear-gradient(135deg,#f7e7bd 0%,#fbe9d7 52%,#e5efe1 100%);padding-top:64px}
+.wa-float{box-shadow:0 10px 28px rgb(0 0 0 / .18)}
+@media (max-width:760px){
+  .hero{min-height:0;display:block;padding:52px 0 330px}
+  .hero-inner>*:not(.hero-trust){max-width:100%}
+  .hero h1{font-size:clamp(3.35rem,14vw,5rem)}
+  .hero-bg{left:24px;right:24px;top:auto;bottom:22px;height:280px;border-radius:150px 150px 14px 14px}
+  .section{padding:60px 0}
+  .how-section .grid>div{min-height:0}
+}
+@media (max-width:640px){
+  .wrap{padding-right:20px;padding-left:20px}
+  .hero{padding-bottom:314px}
+  .hero-bg{left:20px;right:20px;height:270px}
+  .hero-trust{margin-top:22px}
+  .hero-trust li{font-size:.63rem;padding:5px 10px}
+  .woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg img,.gallery-grid img,.btn{transition:none}
+}
+
+/* Finish the storefront with a consistent editorial rhythm. */
+.hero-inner>.mono.caps{display:inline-flex;padding:8px 12px;border:1px solid #dfe8d8;border-radius:999px;background:rgba(255,254,249,.88);font-size:.68rem}
+.hero-trust li{box-shadow:0 6px 18px rgb(42 65 39 / .06)}
+.section> .wrap> .mono.caps{display:inline-block;color:var(--green);font-size:.7rem}
+.gallery-grid a{border-radius:16px;box-shadow:0 12px 28px rgb(42 65 39 / .08)}
+.gallery-grid img{transition:transform .35s ease}
+.regions li{transition:transform .18s ease,box-shadow .18s ease}
+.regions li:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgb(48 69 41 / .1)}
+.faq-section details{border-color:#e8ddca}
+.faq-section summary{padding:2px 0}
+.footer-grid h3{color:var(--green)}
+.pay-badges li{box-shadow:0 4px 12px rgb(42 65 39 / .04)}
+@media (max-width:640px){
+  .hero-inner>.mono.caps{max-width:100%;font-size:.58rem;letter-spacing:.11em}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .section> .wrap> .mono.caps{font-size:.62rem;letter-spacing:.13em}
+}
+
 /* ===== woocommerce.css (Ferg's Fresh Fruit WordPress theme) ===== */
 /* Ferg's Fresh Fruit — WooCommerce components.
    The theme declares WooCommerce support and styles WooCommerce's own markup
@@ -217,7 +307,7 @@ li{color:inherit}
   display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border:1px solid var(--orange);border-radius:4px;
   background:var(--orange);color:#2b2723!important;font:500 .95rem Inter,sans-serif;cursor:pointer;text-decoration:none;line-height:1.3}
 .woocommerce a.button:hover,.woocommerce button.button:hover,.woocommerce input.button:hover{background:#ffa02e}
-.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{background:var(--green);border-color:var(--green);color:#fcfaf4!important}
+.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{background:#e1eedc;border-color:#cbdcc5;color:var(--green)!important}
 .woocommerce a.button:disabled,.woocommerce button.button:disabled{opacity:.5;cursor:not-allowed}
 .woocommerce .added_to_cart{margin-left:10px;font-weight:500;text-decoration:underline}
 
@@ -234,7 +324,7 @@ li{color:inherit}
 .woocommerce ul.products li.product{position:relative;width:auto!important;float:none!important;margin:0!important;display:flex;flex-direction:column;border-top:5px solid var(--green);padding-top:14px}
 .woocommerce ul.products li.product:nth-child(3n+2){border-top-color:var(--mango)}
 .woocommerce ul.products li.product:nth-child(3n){border-top-color:var(--orange)}
-.woocommerce ul.products li.product a img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin-bottom:14px;transition:transform .4s ease}
+.woocommerce ul.products li.product a img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#f7f2e8;border-radius:4px;margin-bottom:14px;transition:transform .4s ease}
 .woocommerce ul.products li.product a:hover img{transform:scale(1.03)}
 .woocommerce ul.products li.product .woocommerce-loop-product__title{font-family:Newsreader,serif;font-weight:300;font-size:1.75rem;line-height:1.15;margin:0 0 4px;padding:0}
 .woocommerce ul.products li.product .price{display:block;color:var(--ink);font:500 .95rem 'Noto Sans Mono',monospace;margin:0 0 10px}
@@ -377,15 +467,105 @@ body.logged-in.woocommerce-account .woocommerce{display:grid;grid-template-colum
 /* Empty states */
 .woocommerce .cart-empty,.woocommerce .woocommerce-info.cart-empty{font-size:1.05rem}
 
+/* Bright harvest product cards */
+.woocommerce ul.products{gap:24px}
+.woocommerce ul.products li.product{
+  border:1px solid var(--line);border-top:4px solid var(--green);border-radius:8px 18px 18px 18px;
+  background:var(--surface);padding:12px;box-shadow:0 12px 30px rgb(45 65 40 / .07);
+  transition:transform .2s ease,box-shadow .2s ease
+}
+.woocommerce ul.products li.product:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgb(45 65 40 / .12)}
+.woocommerce ul.products li.product:nth-child(3n+2){border-top-color:var(--mango)}
+.woocommerce ul.products li.product:nth-child(3n){border-top-color:var(--orange)}
+.woocommerce ul.products li.product a img{aspect-ratio:1/1;object-fit:contain;background:#f7f2e8;border-radius:11px;margin-bottom:16px;padding:8px}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:1.8rem;font-weight:400}
+.woocommerce ul.products li.product.fergs-citrus-featured{
+  border-top-color:var(--orange);background:linear-gradient(180deg,#fff8eb 0%,var(--surface) 44%);
+  box-shadow:0 16px 38px rgb(166 106 19 / .14)
+}
+.woocommerce ul.products li.product.fergs-citrus-featured:hover{box-shadow:0 22px 44px rgb(166 106 19 / .2)}
+.woocommerce ul.products li.product.fergs-citrus-featured a img{background:linear-gradient(145deg,#fff4d8,#fffaf0 72%)}
+.woocommerce ul.products li.product .fergs-citrus-ribbon{
+  position:absolute;top:24px;right:22px;z-index:3;padding:6px 10px;border:1px solid #e6c581;border-radius:999px;
+  background:#fffaf0;color:#87550f;font:600 .62rem 'Noto Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase
+}
+.woocommerce ul.products li.product .fergs-product-benefit{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--green);border-radius:0 8px 8px 0;background:var(--soft);color:var(--muted);font-size:.82rem;line-height:1.5}
+.woocommerce ul.products li.product .fergs-product-benefit span{display:block;margin-bottom:3px;color:var(--green);font:600 .64rem 'Noto Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit{border-radius:999px;font-weight:600}
+.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{color:#fffaf0!important}
+.woocommerce div.product .woocommerce-product-gallery img{border-radius:14px}
+.woocommerce table.shop_table,.woocommerce-checkout #payment,.woocommerce form.login,.woocommerce form.register{border-radius:12px}
+.woocommerce .wc-proceed-to-checkout a.checkout-button{border-radius:999px}
+.wrap.wc-wrap{padding-top:46px}
+.woocommerce-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;color:#657466}
+.woocommerce-products-header{padding:26px 28px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(125deg,#f3f6e8,#fff8eb)}
+.woocommerce-products-header__title{margin-bottom:6px}
+.woocommerce-result-count{padding-top:8px}
+.woocommerce-ordering select{min-height:42px;border-radius:999px}
+.woocommerce ul.products li.product{overflow:hidden;border-radius:10px 22px 22px 22px}
+.woocommerce ul.products li.product a img{background-color:#f7f2e8}
+.woocommerce ul.products li.product .button{border-radius:999px;min-height:42px}
+.woocommerce div.product .woocommerce-product-gallery img{width:100%;height:auto;background:#f7f2e8;border:1px solid var(--line);padding:10px}
+.woocommerce div.product div.summary{padding:8px 0}
+.woocommerce div.product .product_title{color:var(--green)}
+.woocommerce div.product form.cart .wa-order{min-height:46px}
+.woocommerce table.shop_table{border-radius:14px;box-shadow:0 12px 30px rgb(45 65 40 / .05)}
+.woocommerce table.shop_table th{background:#f5f6e9}
+.woocommerce .cart_totals{padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#fff8eb,var(--surface));box-shadow:0 12px 30px rgb(45 65 40 / .06)}
+.woocommerce .cart_totals table.shop_table{box-shadow:none}
+form.woocommerce-checkout{gap:20px 34px}
+.woocommerce-checkout #customer_details .col-1,.woocommerce-checkout #customer_details .col-2,
+.woocommerce-checkout #order_review{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 12px 30px rgb(45 65 40 / .05)}
+.woocommerce-checkout #customer_details .col-1 h3,.woocommerce-checkout #customer_details .col-2 h3{color:var(--green);font-size:1.55rem}
+.woocommerce-checkout #payment{border-radius:14px}
+.woocommerce-checkout #payment ul.payment_methods li{padding:13px 10px;border-radius:10px}
+.woocommerce-checkout #payment ul.payment_methods li:has(input:checked){background:#f1f6e9}
+.woocommerce-checkout #payment .payment_box{border-radius:10px}
+.woocommerce-checkout #place_order{min-height:48px;border-radius:999px}
+.woocommerce .woocommerce-order-overview{box-shadow:0 10px 24px rgb(45 65 40 / .05)}
+@media (max-width:820px){
+  .woocommerce-checkout #customer_details .col-1,.woocommerce-checkout #customer_details .col-2,
+  .woocommerce-checkout #order_review{padding:18px}
+  .woocommerce-products-header{padding:20px}
+}
+@media (max-width:640px){
+  .woocommerce-products-header{padding:18px 16px}
+  .woocommerce-ordering{float:none;margin-top:8px}
+  .woocommerce-result-count{float:none}
+  .woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .woocommerce ul.products li.product{padding:8px;border-radius:6px 14px 14px}
+  .woocommerce ul.products li.product .fergs-citrus-ribbon{top:18px;right:16px;padding:5px 7px;font-size:.55rem}
+  .woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:1.35rem}
+  .woocommerce ul.products li.product .button{font-size:.82rem;padding:9px 12px}
+  .woocommerce table.shop_table th,.woocommerce table.shop_table td{padding:9px 8px}
+  .woocommerce .cart_totals{padding:16px}
+  .woocommerce div.product .woocommerce-product-gallery img{padding:6px}
+}
+@media (max-width:420px){
+  .woocommerce table.shop_table th,.woocommerce table.shop_table td{padding:7px 5px;font-size:.8rem}
+  .woocommerce table.shop_table.cart img{width:48px}
+  form.woocommerce-checkout{font-size:.94rem}
+}
+@media (max-width:360px){
+  .woocommerce ul.products{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .woocommerce ul.products li.product{transition:none}
+}
+
 /* ===== preview chrome only — not part of the theme ===== */
 body{margin:0}
-.pv-bar{position:sticky;top:0;z-index:110;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;background:#171512;color:#f4efe6;padding:10px 18px;font:500 .8rem Inter,sans-serif}
-.pv-brand{font-family:'Noto Sans Mono',monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:#ffb457}
+.pv-bar{position:sticky;top:0;z-index:110;display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap;background:#eaf3e7;color:#243629;padding:10px 18px;font:500 .8rem Inter,sans-serif;border-bottom:1px solid #dbe7d5}
+.pv-brand{font-family:'Noto Sans Mono',monospace;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem;color:#315b3b}
 .pv-tabs{display:flex;gap:4px;flex-wrap:wrap}
-.pv-tabs button{appearance:none;border:1px solid #3a352e;background:transparent;color:#f4efe6;padding:7px 15px;border-radius:999px;font:500 .8rem Inter,sans-serif;cursor:pointer}
-.pv-tabs button:hover{border-color:#ff8c00}
-.pv-tabs button.on{background:#ff8c00;border-color:#ff8c00;color:#2b2723}
-.pv-note{font-size:.68rem;color:#b9afa3;letter-spacing:.03em}
+.pv-tabs button{appearance:none;border:1px solid #cad9c5;background:transparent;color:#315b3b;padding:7px 15px;border-radius:999px;font:500 .8rem Inter,sans-serif;cursor:pointer}
+.pv-tabs button:hover{border-color:#ef8b2e}
+.pv-tabs button.on{background:#ef8b2e;border-color:#ef8b2e;color:#243629}
+.pv-note{font-size:.68rem;color:#536a56;letter-spacing:.03em}
+.pv-admin-callout{background:var(--how);border-bottom:1px solid var(--line);padding:10px 18px;color:var(--ink);font-size:.78rem;line-height:1.5}
+.pv-admin-callout p{max-width:1160px;margin:0 auto}
+.pv-admin-callout strong{color:var(--green);font:600 .65rem 'Noto Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.pv-admin-callout code{font:.75rem 'Noto Sans Mono',monospace}
 .pv-view[hidden]{display:none!important}
 .pv-view{animation:pvin .28s ease}
 @keyframes pvin{from{opacity:.35}to{opacity:1}}
@@ -405,7 +585,7 @@ body{margin:0}
 .pv-qty input{width:52px;height:40px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);text-align:center;background:transparent;color:inherit;font:500 .95rem 'Noto Sans Mono',monospace}
 .woocommerce table.shop_table td.product-remove a{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;text-decoration:none}
 .pv-view .woocommerce-message .button{margin:0}
-.pv-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#2b2723;color:#fcfaf4;padding:11px 20px;border-radius:999px;font:500 .86rem Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:200;max-width:calc(100vw - 32px);text-align:center}
+.pv-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#e6f0e2;color:#243629;border:1px solid #cad9c5;padding:11px 20px;border-radius:999px;font:500 .86rem Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:200;max-width:calc(100vw - 32px);text-align:center}
 .pv-toast.show{opacity:1;transform:translate(-50%,0)}
 .pv-hint{display:inline-block;font:.68rem 'Noto Sans Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);padding:2px 8px;border-radius:999px;margin-left:8px}
 /* preview payment method tiles */
@@ -426,101 +606,7 @@ body{margin:0}
 .pv-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:.86rem}
 .pv-kv dt{font-weight:600}
 .pv-kv dd{margin:0;color:var(--muted)}
-/* Bright harvest visual refresh — mirrored in the WordPress theme styles. */
-h1,h2,h3,h4,.logo b{font-weight:400;letter-spacing:-.025em}
-h1 i,h2 i{color:var(--green);font-weight:300}
-.announce{background:var(--green);color:#fffaf0;padding:10px 16px}
-.site-header{background:rgba(255,250,240,.96);backdrop-filter:blur(14px)}
-.logo svg{filter:drop-shadow(0 3px 5px rgb(49 91 59 / .14))}
-.logo b{font-size:1.38rem;letter-spacing:.04em}
-.logo small{letter-spacing:.24em}
-.main-nav a{font-weight:600}
-.main-nav a:hover,.main-nav .current-menu-item>a{border-color:var(--orange);color:var(--green)}
-.btn{border-radius:999px;padding:13px 24px;font-weight:600}
-.btn.fill{box-shadow:0 8px 18px rgb(239 139 46 / .22)}
-.btn-line{border-color:var(--green);color:var(--green)}
-.hero{min-height:610px;display:flex;align-items:center;padding:74px 0;background:radial-gradient(circle at 5% 15%,#fff0d0 0,transparent 29%),var(--bg)}
-.hero::after{background:linear-gradient(90deg,transparent 46%,rgba(255,250,240,.10) 100%)}
-.hero-bg{left:55%;right:max(24px,calc((100vw - 1120px)/2 + 24px));top:42px;bottom:42px;overflow:hidden;border-radius:48% 48% 18px 18px;background:var(--fruit);box-shadow:0 28px 60px rgb(42 65 39 / .16)}
-.hero-bg img{opacity:0;filter:saturate(1.12) contrast(1.02)}
-.hero-bg img.on{opacity:1}
-.hero-bg img.on{transform:scale(1.08)}
-.hero-inner{width:100%}
-.hero-inner>*:not(.hero-trust){max-width:52%}
-.hero .mono{color:var(--green)}
-.hero h1{max-width:10ch;margin:22px 0;font-size:clamp(3.4rem,7.4vw,6.25rem);line-height:.92;letter-spacing:-.055em}
-.hero h1 i{color:#b85d10}
-.hero .lead{max-width:48ch;font-size:1.06rem}
-.hero-trust{gap:9px;margin-top:30px}
-.hero-trust li{border-color:#d9e3d2;background:rgba(255,254,249,.92);font-size:.7rem}
-.section{padding:82px 0}
-.products-section{background:linear-gradient(180deg,#f1f6e9 0%,#edf4e8 100%)}
-.products-section h2,.gallery-section h2,.how-section h2,.delivery-section h2,.keep-section h2,.reviews-section h2,.faq-section h2{font-size:clamp(2.25rem,5vw,3.45rem)}
-.grid{gap:28px}
-.how-section .grid>div{min-height:190px;padding:20px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px 16px 16px 16px;box-shadow:0 12px 28px rgb(54 66 42 / .05)}
-.how-section .grid>div:nth-child(2){border-color:var(--orange)}
-.how-section .grid>div:nth-child(3){border-color:var(--berry)}
-.how-section .grid>div:nth-child(4){border-color:var(--mango)}
-.how-section .grid>div h3{margin-top:12px}
-.delivery-section{background:linear-gradient(135deg,#f5f6e7,#edf4e8)}
-.regions li{border-radius:10px;padding:13px 15px;box-shadow:0 5px 14px rgb(48 69 41 / .04)}
-.tip,.rev{padding:20px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:6px 16px 16px 16px;box-shadow:0 12px 28px rgb(54 66 42 / .05)}
-.tip:nth-child(2){border-color:var(--mango)}
-.tip:nth-child(3){border-color:var(--orange)}
-.tip:nth-child(4){border-color:var(--berry)}
-.rev:nth-child(2){border-color:var(--berry)}
-.rev:nth-child(3){border-color:var(--green)}
-.faq-section{background:#fff5e8}
-.faq-section details{padding:20px 0}
-.cta-section{background:var(--green);background-image:radial-gradient(circle at 90% 20%,rgb(255 255 255 / .1),transparent 28%)}
-.cta-section .btn-line{border-color:#fffaf0;color:#fffaf0}
-.site-footer{background:linear-gradient(135deg,#f7e7bd 0%,#fbe9d7 52%,#e5efe1 100%);padding-top:64px}
-.wa-float{box-shadow:0 10px 28px rgb(0 0 0 / .18)}
-@media (max-width:760px){
-  .hero{min-height:0;display:block;padding:52px 0 330px}
-  .hero-inner>*:not(.hero-trust){max-width:100%}
-  .hero h1{font-size:clamp(3.35rem,14vw,5rem)}
-  .hero-bg{left:24px;right:24px;top:auto;bottom:22px;height:280px;border-radius:150px 150px 14px 14px}
-  .section{padding:60px 0}
-  .how-section .grid>div{min-height:0}
-}
-@media (max-width:640px){
-  .wrap{padding-right:20px;padding-left:20px}
-  .hero{padding-bottom:314px}
-  .hero-bg{left:20px;right:20px;height:270px}
-  .hero-trust{margin-top:22px}
-  .hero-trust li{font-size:.63rem;padding:5px 10px}
-  .woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-}
-@media (prefers-reduced-motion:reduce){.hero-bg img,.gallery-grid img,.btn{transition:none}}
-/* Bright harvest product cards */
-.woocommerce ul.products{gap:24px}
-.woocommerce ul.products li.product{border:1px solid var(--line);border-top:4px solid var(--green);border-radius:8px 18px 18px 18px;background:var(--surface);padding:12px;box-shadow:0 12px 30px rgb(45 65 40 / .07);transition:transform .2s ease,box-shadow .2s ease}
-.woocommerce ul.products li.product:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgb(45 65 40 / .12)}
-.woocommerce ul.products li.product:nth-child(3n+2){border-top-color:var(--mango)}
-.woocommerce ul.products li.product:nth-child(3n){border-top-color:var(--orange)}
-.woocommerce ul.products li.product a img{aspect-ratio:1/1;border-radius:11px;margin-bottom:16px}
-.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:1.8rem;font-weight:400}
-.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce #respond input#submit{border-radius:999px;font-weight:600}
-.woocommerce a.button.alt,.woocommerce button.button.alt,.woocommerce input.button.alt{color:#fffaf0!important}
-.woocommerce div.product .woocommerce-product-gallery img{border-radius:14px}
-.woocommerce table.shop_table,.woocommerce-checkout #payment,.woocommerce form.login,.woocommerce form.register{border-radius:12px}
-.woocommerce .wc-proceed-to-checkout a.checkout-button{border-radius:999px}
-@media (max-width:640px){
-  .woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .woocommerce ul.products li.product{padding:8px;border-radius:6px 14px 14px}
-  .woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:1.35rem}
-  .woocommerce ul.products li.product .button{font-size:.82rem;padding:9px 12px}
-  .woocommerce table.shop_table th,.woocommerce table.shop_table td{padding:9px 8px}
-}
-@media (max-width:360px){.woocommerce ul.products{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.woocommerce ul.products li.product{transition:none}}
-.pv-bar{background:#315b3b;color:#fffaf0}
-.pv-brand{color:#ffe0a3}
-.pv-tabs button{border-color:rgb(255 250 240 / .28);color:#fffaf0}
-.pv-tabs button:hover{border-color:#ef8b2e}
-.pv-tabs button.on{background:#ef8b2e;border-color:#ef8b2e;color:#243629}
-.pv-note{color:#e1eadb}
+
 </style>
 </head>
 <body>
@@ -536,6 +622,9 @@ h1 i,h2 i{color:var(--green);font-weight:300}
 	</div>
 	<span class="pv-note">Static mock of the WordPress theme · no payment is taken</span>
 </div>
+<aside class="pv-admin-callout" id="owner-admin-preview">
+	<p><strong>Owner / admin preview:</strong> This static mock cannot authenticate. On your installed WordPress site, sign in at <code>/wp-admin/</code>. After WooCommerce and Ferg’s Payments are active, administrators can open WooCommerce → Store Activity (or Tools → Store Activity if WooCommerce is inactive).</p>
+</aside>
 
 <div class="announce"><div class="wrap"><span>Delivering to all 16 regions of Ghana · Order by Thursday evening for the weekend</span></div></div>
 
@@ -576,8 +665,8 @@ h1 i,h2 i{color:var(--green);font-weight:300}
 		<div class="hero-bg" aria-hidden="true"><img class="on" data-img="coconut" src="" alt=""><img data-img="mango" src="" alt=""><img data-img="orange" src="" alt=""></div>
 		<div class="wrap hero-inner">
 			<span class="mono caps">Grown in Greater Accra · Delivered across Ghana</span>
-			<h1>Ghana-grown.<br>Picked for <i class="o">you.</i></h1>
-			<p class="lead">Coconuts, mangoes and oranges grown around Greater Accra, picked ripe and delivered to your door. Find fresh fruit and small-batch drinks with delivery across Ghana.</p>
+			<h1>Fresh from<br><i class="o">Ghana.</i></h1>
+			<p class="lead">Coconuts, mangoes and oranges, picked ripe in Greater Accra and delivered to your door alongside small-batch juices and smoothies.</p>
 			<div class="hero-cta">
 				<a class="btn fill" href="#shop" data-go="shop">Shop the harvest</a>
 				<button class="btn" type="button" data-jump="how">How it works</button>
@@ -596,19 +685,22 @@ h1 i,h2 i{color:var(--green);font-weight:300}
 						<a href="#shop" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Coconut" data-img="coconut"><h2 class="woocommerce-loop-product__title">Coconut</h2></a>
 						<div class="star-rating" role="img" aria-label="Rated 5 out of 5"><span style="width:100%">Rated <strong>5</strong> out of 5</span></div>
 						<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>12.00</bdi></span></span>
-						<a href="#" class="button add_to_cart_button" data-add="coconut">Add to cart</a>
+						<p class="fergs-product-benefit"><span>Nutrition</span> Coconut water provides fluid and naturally contains electrolytes such as potassium.</p>
+<a href="#" class="button add_to_cart_button" data-add="coconut">Add to cart</a>
 					</li>
 					<li class="product type-product">
 						<a href="#shop" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mango" data-img="mango"><h2 class="woocommerce-loop-product__title">Mango</h2></a>
 						<div class="star-rating" role="img" aria-label="Rated 5 out of 5"><span style="width:100%">Rated <strong>5</strong> out of 5</span></div>
 						<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>15.00</bdi></span></span>
-						<a href="#" class="button add_to_cart_button" data-add="mango">Add to cart</a>
+						<p class="fergs-product-benefit"><span>Nutrition</span> Mango naturally contains vitamins A and C and dietary fiber.</p>
+<a href="#" class="button add_to_cart_button" data-add="mango">Add to cart</a>
 					</li>
-					<li class="product type-product">
-						<a href="#shop" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Orange" data-img="orange"><h2 class="woocommerce-loop-product__title">Orange</h2></a>
+					<li class="product type-product fergs-citrus-featured">
+						<a href="#shop" data-go="product" class="woocommerce-LoopProduct-link"><span class="fergs-citrus-ribbon">Accra citrus pick</span><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Orange" data-img="orange"><h2 class="woocommerce-loop-product__title">Orange</h2></a>
 						<div class="star-rating" role="img" aria-label="Rated 5 out of 5"><span style="width:100%">Rated <strong>5</strong> out of 5</span></div>
 						<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>10.00</bdi></span></span>
-						<a href="#" class="button add_to_cart_button" data-add="orange">Add to cart</a>
+						<p class="fergs-product-benefit"><span>Nutrition</span> Oranges naturally contain vitamin C and dietary fiber.</p>
+<a href="#" class="button add_to_cart_button" data-add="orange">Add to cart</a>
 					</li>
 				</ul>
 			</div>
@@ -723,29 +815,34 @@ h1 i,h2 i{color:var(--green);font-weight:300}
 					<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Coconut" data-img="coconut"><h2 class="woocommerce-loop-product__title">Coconut</h2></a>
 					<div class="star-rating" role="img" aria-label="Rated 5 out of 5"><span style="width:100%">Rated <strong>5</strong> out of 5</span></div>
 					<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>12.00</bdi></span></span>
-					<a href="#" class="button add_to_cart_button" data-add="coconut">Add to cart</a>
+					<p class="fergs-product-benefit"><span>Nutrition</span> Coconut water provides fluid and naturally contains electrolytes such as potassium.</p>
+<a href="#" class="button add_to_cart_button" data-add="coconut">Add to cart</a>
 				</li>
 				<li class="product type-product">
 					<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mango" data-img="mango"><h2 class="woocommerce-loop-product__title">Mango</h2></a>
 					<div class="star-rating" role="img" aria-label="Rated 5 out of 5"><span style="width:100%">Rated <strong>5</strong> out of 5</span></div>
 					<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>15.00</bdi></span></span>
-					<a href="#" class="button add_to_cart_button" data-add="mango">Add to cart</a>
+					<p class="fergs-product-benefit"><span>Nutrition</span> Mango naturally contains vitamins A and C and dietary fiber.</p>
+<a href="#" class="button add_to_cart_button" data-add="mango">Add to cart</a>
 				</li>
-				<li class="product type-product">
-					<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Orange" data-img="orange"><h2 class="woocommerce-loop-product__title">Orange</h2></a>
+				<li class="product type-product fergs-citrus-featured">
+					<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><span class="fergs-citrus-ribbon">Accra citrus pick</span><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Orange" data-img="orange"><h2 class="woocommerce-loop-product__title">Orange</h2></a>
 					<div class="star-rating" role="img" aria-label="Rated 5 out of 5"><span style="width:100%">Rated <strong>5</strong> out of 5</span></div>
 					<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>10.00</bdi></span></span>
-					<a href="#" class="button add_to_cart_button" data-add="orange">Add to cart</a>
+					<p class="fergs-product-benefit"><span>Nutrition</span> Oranges naturally contain vitamin C and dietary fiber.</p>
+<a href="#" class="button add_to_cart_button" data-add="orange">Add to cart</a>
 				</li>
 				<li class="product type-product">
 					<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Sunrise Juice" data-img="sunrise"><h2 class="woocommerce-loop-product__title">Sunrise Juice</h2></a>
 					<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>20.00</bdi></span></span>
-					<a href="#" class="button add_to_cart_button" data-add="sunrise">Add to cart</a>
+					<p class="fergs-product-benefit"><span>Nutrition</span> Mango and orange naturally contain vitamin C; straining leaves less fiber than whole fruit.</p>
+<a href="#" class="button add_to_cart_button" data-add="sunrise">Add to cart</a>
 				</li>
 				<li class="product type-product">
 					<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Coconut Mango Smoothie" data-img="smoothie"><h2 class="woocommerce-loop-product__title">Coconut Mango Smoothie</h2></a>
 					<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>25.00</bdi></span></span>
-					<a href="#" class="button add_to_cart_button" data-add="smoothie">Add to cart</a>
+					<p class="fergs-product-benefit"><span>Nutrition</span> Whole mango and coconut flesh contribute dietary fiber; mango also contains vitamins A and C.</p>
+<a href="#" class="button add_to_cart_button" data-add="smoothie">Add to cart</a>
 				</li>
 			</ul>
 			<p class="woocommerce-info">Delivery fee is confirmed on WhatsApp before picking. Around Accra: door delivery on Saturday or Sunday. Other regions: courier.</p>
@@ -768,7 +865,7 @@ h1 i,h2 i{color:var(--green);font-weight:300}
 					<span class="woocommerce-review-link pv-small">(1 customer review)</span>
 					<p class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>12.00</bdi></span> <span class="pv-small">each</span></p>
 					<div class="woocommerce-product-details__short-description">
-						<p>Cut green the morning it leaves the farm, so the water is still sweet and cool. GH₵ 12 each.</p>
+						<p>Cut green the morning it leaves the farm, so the water is still sweet and cool. GH₵ 12 each. Coconut water provides fluid and naturally contains electrolytes such as potassium.</p>
 					</div>
 					<form class="cart" onsubmit="return false">
 						<div class="quantity pv-qty">
@@ -819,17 +916,20 @@ h1 i,h2 i{color:var(--green);font-weight:300}
 						<li class="product type-product">
 							<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Mango" data-img="mango"><h2 class="woocommerce-loop-product__title">Mango</h2></a>
 							<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>15.00</bdi></span></span>
-							<a href="#" class="button add_to_cart_button" data-add="mango">Add to cart</a>
+							<p class="fergs-product-benefit"><span>Nutrition</span> Mango naturally contains vitamins A and C and dietary fiber.</p>
+<a href="#" class="button add_to_cart_button" data-add="mango">Add to cart</a>
 						</li>
-						<li class="product type-product">
-							<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Orange" data-img="orange"><h2 class="woocommerce-loop-product__title">Orange</h2></a>
+						<li class="product type-product fergs-citrus-featured">
+							<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><span class="fergs-citrus-ribbon">Accra citrus pick</span><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Orange" data-img="orange"><h2 class="woocommerce-loop-product__title">Orange</h2></a>
 							<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>10.00</bdi></span></span>
-							<a href="#" class="button add_to_cart_button" data-add="orange">Add to cart</a>
+							<p class="fergs-product-benefit"><span>Nutrition</span> Oranges naturally contain vitamin C and dietary fiber.</p>
+<a href="#" class="button add_to_cart_button" data-add="orange">Add to cart</a>
 						</li>
 						<li class="product type-product">
 							<a href="#" data-go="product" class="woocommerce-LoopProduct-link"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Coconut Mango Smoothie" data-img="smoothie"><h2 class="woocommerce-loop-product__title">Coconut Mango Smoothie</h2></a>
 							<span class="price"><span class="woocommerce-Price-amount amount"><bdi><span class="woocommerce-Price-currencySymbol">GH₵</span>25.00</bdi></span></span>
-							<a href="#" class="button add_to_cart_button" data-add="smoothie">Add to cart</a>
+							<p class="fergs-product-benefit"><span>Nutrition</span> Whole mango and coconut flesh contribute dietary fiber; mango also contains vitamins A and C.</p>
+<a href="#" class="button add_to_cart_button" data-add="smoothie">Add to cart</a>
 						</li>
 					</ul>
 				</div>

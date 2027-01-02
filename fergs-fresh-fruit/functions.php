@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FERGS_VERSION', '1.0.0' );
+define( 'FERGS_VERSION', '1.1.4' );
 define( 'FERGS_DIR', get_template_directory() );
 define( 'FERGS_URI', get_template_directory_uri() );
 

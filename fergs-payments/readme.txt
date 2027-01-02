@@ -3,7 +3,7 @@ Contributors: fergsfreshfruit
 Requires at least: 6.4
 Requires PHP: 7.4
 Tested up to: 7.2
-Version: 1.0.0
+Version: 1.1.0
 License: GPLv2 or later
 Requires Plugins: woocommerce
 WC requires at least: 8.0
@@ -14,6 +14,18 @@ Mobile money and card payments for WooCommerce, built for Ghana:
 * Telecel Cash — Paystack mobile money (provider "vod").
 * AirtelTigo Money — Paystack mobile money (provider "atl").
 * Card payments — Stripe Checkout (hosted, PCI-friendly).
+* Owner-only Store Activity dashboard with searchable product, order, demo import
+  and payment/store settings history.
+
+== Store activity ==
+WooCommerce → Store Activity is available to administrators only. It records product
+creation/updates, order status changes, successful demo imports, and payment/store
+settings changes. Entries include the responsible store user or WooCommerce system,
+timestamp and related record. Payment credential values and customer details are not
+stored.
+Sign in to the installed WordPress site at `/wp-admin/`. With WooCommerce active,
+find the page under WooCommerce → Store Activity; if WooCommerce is inactive, find it
+under Tools → Store Activity. The static storefront preview cannot authenticate users.
 
 == How it works ==
 1. Mobile money: at checkout the customer chooses the network. The plugin sends a
@@ -46,5 +58,8 @@ Mobile money and card payments for WooCommerce, built for Ghana:
 * Compatible with HPOS (High-Performance Order Storage) and the block checkout.
 
 == Changelog ==
+= 1.1.0 =
+* Add an administrator-only store activity dashboard and event history.
+
 = 1.0.0 =
 * First release: MTN MoMo, Telecel Cash, AirtelTigo Money, Stripe Checkout.

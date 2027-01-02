@@ -21,8 +21,8 @@ function fergs_defaults() {
 		'email'         => 'hello@fergsfreshfruit.com',
 		'announcement'  => 'Delivering to all 16 regions of Ghana · Order by Thursday evening for the weekend',
 		'hero_eyebrow'  => 'Grown in Greater Accra · Delivered across Ghana',
-		'hero_title'    => 'Ghana-grown.<br>Picked for <i class="o">you.</i>',
-		'hero_lead'     => 'Coconuts, mangoes and oranges grown around Greater Accra, picked ripe and delivered to your door. Find fresh fruit and small-batch drinks with delivery across Ghana.',
+		'hero_title'    => 'Fresh from<br><i class="o">Ghana.</i>',
+		'hero_lead'     => 'Coconuts, mangoes and oranges, picked ripe in Greater Accra and delivered to your door alongside small-batch juices and smoothies.',
 		'footer_blurb'  => 'Coconut, mango and orange grown in Greater Accra, delivered across Ghana.',
 	);
 }

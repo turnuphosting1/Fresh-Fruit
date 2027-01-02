@@ -112,30 +112,35 @@ function fergs_demo_products() {
 			'sku'   => 'FERGS-COCONUT', 'slug' => 'coconut', 'name' => 'Coconut', 'price' => '12', 'cat' => 'fruit', 'image' => 'photo1.jpg', 'featured' => true,
 			'tag'   => 'Sweet water, soft jelly flesh',
 			'short' => 'Cut green the morning it leaves the farm, so the water is still sweet and cool. GH₵ 12 each.',
+			'benefit' => 'Coconut water provides fluid and naturally contains electrolytes such as potassium.',
 			'long'  => 'Cut green the morning it leaves the farm, so the water is still sweet and cool. Drink it straight, or scoop the soft flesh out with a spoon. Clean, faintly floral water · Soft young flesh.',
 		),
 		array(
 			'sku'   => 'FERGS-MANGO', 'slug' => 'mango', 'name' => 'Mango', 'price' => '15', 'cat' => 'fruit', 'image' => 'photo2.jpg', 'featured' => true,
 			'tag'   => 'Dense, golden, properly ripe',
 			'short' => 'Picked at the point where the skin gives slightly under your thumb. GH₵ 15 per kg.',
+			'benefit' => 'Mango naturally contains vitamins A and C and dietary fiber.',
 			'long'  => 'Picked at the point where the skin gives slightly under your thumb. Fibre-light flesh, so it slices clean for the table instead of turning to strings. Honeyed, low-fibre, faintly resinous.',
 		),
 		array(
 			'sku'   => 'FERGS-ORANGE', 'slug' => 'orange', 'name' => 'Orange', 'price' => '10', 'cat' => 'fruit', 'image' => 'photo3.jpg', 'featured' => true,
 			'tag'   => 'Thin skin, heavy with juice',
 			'short' => 'Heavy for their size, which is how you know they are full. GH₵ 10 per kg.',
+			'benefit' => 'Oranges naturally contain vitamin C and dietary fiber.',
 			'long'  => 'Heavy for their size, which is how you know they are full. Peel them for the table or press a glass in the morning — one fruit gives most of a cup. Bright, sharp-sweet, very juicy.',
 		),
 		array(
 			'sku'   => 'FERGS-SUNRISE', 'slug' => 'sunrise-juice', 'name' => 'Sunrise Juice', 'price' => '20', 'cat' => 'blender', 'image' => 'photo4.jpg', 'featured' => false,
 			'tag'   => 'Mango and orange, blended together',
 			'short' => 'Ripe mango and sweet orange blended the morning it is delivered. 500ml bottle, GH₵ 20.',
+			'benefit' => 'Mango and orange naturally contain vitamin C; straining leaves less fiber than whole fruit.',
 			'long'  => 'Ripe mango and sweet orange blended the morning it is delivered. Nothing from concentrate, no sugar, no water — just the fruit, strained once so it drinks smooth. Bright, pulpy, naturally sweet · 500ml bottle.',
 		),
 		array(
 			'sku'   => 'FERGS-SMOOTHIE', 'slug' => 'coconut-mango-smoothie', 'name' => 'Coconut Mango Smoothie', 'price' => '25', 'cat' => 'blender', 'image' => 'photo5.jpg', 'featured' => false,
 			'tag'   => 'Coconut flesh and ripe mango, thick and cold',
 			'short' => 'Soft coconut flesh scraped by hand and blended with ripe mango until it pours thick. 500ml bottle, GH₵ 25.',
+			'benefit' => 'Whole mango and coconut flesh contribute dietary fiber; mango also contains vitamins A and C.',
 			'long'  => 'Soft coconut flesh scraped by hand and blended with ripe mango until it pours thick. Filling enough for breakfast, and it keeps its texture for a day. Creamy, honeyed, faintly coconut · 500ml bottle.',
 		),
 	);
@@ -294,10 +299,53 @@ function fergs_demo_import() {
 
 	/* ---------- 3. Products ---------- */
 	$map = array();
+	$legacy_benefits = array(
+		'FERGS-COCONUT' => 'Coconut water naturally contains potassium and other electrolytes.',
+		'FERGS-MANGO' => 'Mango naturally provides vitamin C and dietary fiber.',
+		'FERGS-ORANGE' => 'Oranges naturally provide vitamin C and dietary fiber.',
+		'FERGS-SUNRISE' => 'Made with mango and orange, which naturally contain vitamin C.',
+		'FERGS-SMOOTHIE' => 'Whole mango and coconut flesh provide naturally occurring dietary fiber.',
+	);
 	foreach ( fergs_demo_products() as $def ) {
 		$existing = wc_get_product_id_by_sku( $def['sku'] );
 		if ( $existing ) {
 			$map[ $def['sku'] ] = (int) $existing;
+			update_post_meta( (int) $existing, '_fergs_health_benefit', $def['benefit'] );
+			$existing_product = wc_get_product( (int) $existing );
+			if ( $existing_product instanceof WC_Product ) {
+				$changed = false;
+				$short   = $existing_product->get_short_description();
+				$legacy_benefit = isset( $legacy_benefits[ $def['sku'] ] ) ? $legacy_benefits[ $def['sku'] ] : '';
+				if ( false === strpos( $short, $def['benefit'] ) ) {
+					if ( $legacy_benefit && false !== strpos( $short, $legacy_benefit ) ) {
+						$short   = str_replace( $legacy_benefit, $def['benefit'], $short );
+						$changed = true;
+					}
+					if ( ! $changed && trim( $short ) === trim( $def['short'] ) ) {
+						$short   = trim( $short . ' ' . $def['benefit'] );
+						$changed = true;
+					}
+					if ( $changed ) {
+						$existing_product->set_short_description( $short );
+					}
+				}
+				$long = $existing_product->get_description();
+				if ( false === strpos( $long, $def['benefit'] ) ) {
+					if ( $legacy_benefit && false !== strpos( $long, $legacy_benefit ) ) {
+						$long    = str_replace( $legacy_benefit, $def['benefit'], $long );
+						$changed = true;
+					} elseif ( trim( $long ) === trim( $def['long'] ) ) {
+						$long    = trim( $long . ' ' . $def['benefit'] );
+						$changed = true;
+					}
+					if ( $changed ) {
+						$existing_product->set_description( $long );
+					}
+				}
+				if ( $changed ) {
+					$existing_product->save();
+				}
+			}
 			continue;
 		}
 		$product = new WC_Product_Simple();
@@ -308,8 +356,8 @@ function fergs_demo_import() {
 		$product->set_catalog_visibility( 'visible' );
 		$product->set_regular_price( $def['price'] );
 		$product->set_price( $def['price'] );
-		$product->set_short_description( $def['short'] );
-		$product->set_description( $def['long'] );
+		$product->set_short_description( $def['short'] . ' ' . $def['benefit'] );
+		$product->set_description( $def['long'] . ' ' . $def['benefit'] );
 		$product->set_category_ids( array( $cat_ids[ $def['cat'] ] ) );
 		$product->set_featured( ! empty( $def['featured'] ) );
 		$product->set_reviews_allowed( true );
@@ -323,6 +371,7 @@ function fergs_demo_import() {
 			return new WP_Error( 'fergs_product', sprintf( /* translators: %s: product name */ __( 'Could not create %s.', 'fergs' ), $def['name'] ) );
 		}
 		$map[ $def['sku'] ] = (int) $id;
+		update_post_meta( $id, '_fergs_health_benefit', $def['benefit'] );
 		$out['products']++;
 	}
 

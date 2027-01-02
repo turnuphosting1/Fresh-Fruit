@@ -45,7 +45,34 @@
 	</div>
 
 	<div class="wrap copyright">
-		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> &middot; Ghana</p>
+		<p>
+			&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?> &middot; Ghana
+			<?php
+			$fergs_owner_admin_url   = admin_url();
+			$fergs_owner_admin_label = __( 'Admin dashboard', 'fergs' );
+			if ( function_exists( 'fergs_activity_log_admin_page' ) ) {
+				if ( class_exists( 'WooCommerce' ) ) {
+					$fergs_owner_admin_url = admin_url( 'admin.php?page=fergs-activity-log' );
+				} else {
+					$fergs_owner_admin_url = admin_url( 'tools.php?page=fergs-activity-log' );
+				}
+				$fergs_owner_admin_label = __( 'Store Activity', 'fergs' );
+			}
+			if ( current_user_can( 'manage_options' ) ) {
+				$fergs_owner_link_url = $fergs_owner_admin_url;
+			} elseif ( ! is_user_logged_in() ) {
+				$fergs_owner_link_url   = wp_login_url( $fergs_owner_admin_url );
+				$fergs_owner_admin_label = __( 'Owner login', 'fergs' );
+			} else {
+				$fergs_owner_link_url = '';
+			}
+			?>
+			<?php if ( $fergs_owner_link_url ) : ?>
+				&middot; <a class="owner-access-link" href="<?php echo esc_url( $fergs_owner_link_url ); ?>">
+					<?php echo esc_html( $fergs_owner_admin_label ); ?>
+				</a>
+			<?php endif; ?>
+		</p>
 	</div>
 </footer>
 

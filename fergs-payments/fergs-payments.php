@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Ferg's Payment Gateways
  * Plugin URI: https://fergsfreshfruit.com
- * Description: Mobile money for WooCommerce — MTN MoMo (direct MTN MoMo Collections API), Telecel Cash and AirtelTigo Money (Paystack mobile money) — plus debit/credit card payments through Stripe Checkout.
- * Version: 1.0.0
+ * Description: Ghanaian mobile money and Stripe Checkout for WooCommerce, with an owner-only store activity dashboard.
+ * Version: 1.1.0
  * Author: Ferg's Fresh Fruit
  * Author URI: https://fergsfreshfruit.com
  * License: GPLv2 or later
@@ -22,10 +22,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FERGS_PAY_VERSION', '1.0.0' );
+define( 'FERGS_PAY_VERSION', '1.1.0' );
 define( 'FERGS_PAY_FILE', __FILE__ );
 define( 'FERGS_PAY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FERGS_PAY_URL', plugin_dir_url( __FILE__ ) );
+
+require_once FERGS_PAY_DIR . 'includes/activity-log.php';
+register_activation_hook( FERGS_PAY_FILE, 'fergs_activity_log_install' );
 
 // Declare High-Performance Order Storage (HPOS) compatibility — all order reads/writes use the WC_Order CRUD API.
 add_action( 'before_woocommerce_init', function () {
